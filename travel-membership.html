@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voyage Club — Travel Membership</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0c0a;
+    --cream: #f5f0e8;
+    --warm: #e8dfc8;
+    --gold: #b8965a;
+    --gold-light: #d4aa6e;
+    --rust: #9c4a2a;
+    --mist: #8a9ba8;
+    --white: #fdfcf9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: var(--ink);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(184,150,90,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(156,74,42,0.12) 0%, transparent 55%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(184,150,90,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(184,150,90,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    padding: 2rem;
+    max-width: 900px;
+  }
+
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 8.5rem);
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    margin-top: 2rem;
+    letter-spacing: 0.02em;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(245,240,232,0.35);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeIn 1s 1.4s forwards;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(184,150,90,0.6), transparent);
+    animation: scrollPulse 2s 1.4s infinite;
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    padding: 7rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  /* ── PLANS ── */
+  .plans-section {
+    background: var(--white);
+    padding: 7rem 0;
+  }
+
+  .plans-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .plans-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .plans-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  .plans-header h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .plans-header p {
+    margin-top: 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: #6b6560;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  @media (max-width: 700px) {
+    .plans-grid { grid-template-columns: 1fr; }
+  }
+
+  .plan-card {
+    position: relative;
+    padding: 3.5rem 3rem 3rem;
+    background: var(--cream);
+    overflow: hidden;
+    transition: transform 0.35s;
+  }
+
+  .plan-card:hover { transform: translateY(-4px); }
+
+  .plan-card.featured {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .plan-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .plan-card:hover::before { transform: scaleX(1); }
+
+  .plan-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    background: var(--gold);
+    color: var(--ink);
+    margin-bottom: 1.8rem;
+  }
+
+  .plan-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.3rem;
+  }
+
+  .plan-tagline {
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: #8a7e70;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  .plan-card.featured .plan-tagline { color: rgba(245,240,232,0.5); }
+
+  .plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .price-currency {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--gold);
+    margin-top: 0.3rem;
+  }
+
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.04em;
+  }
+
+  .plan-card.featured .price-amount { color: var(--white); }
+
+  .price-period {
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: #8a7e70;
+    letter-spacing: 0.05em;
+    align-self: flex-end;
+    padding-bottom: 0.6rem;
+  }
+
+  .plan-card.featured .price-period { color: rgba(245,240,232,0.45); }
+
+  .plan-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0.5;
+  }
+
+  .plan-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: #4a4540;
+  }
+
+  .plan-card.featured .plan-features li { color: rgba(245,240,232,0.8); }
+
+  .feature-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .plan-cta {
+    display: block;
+    width: 100%;
+    padding: 1.1rem;
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .plan-card:not(.featured) .plan-cta {
+    background: transparent;
+    border: 1px solid rgba(14,12,10,0.25);
+    color: var(--ink);
+  }
+
+  .plan-card:not(.featured) .plan-cta:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+
+  .plan-card.featured .plan-cta {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  .plan-card.featured .plan-cta:hover {
+    background: var(--gold-light);
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-section {
+    background: var(--cream);
+    padding: 7rem 0;
+  }
+
+  .how-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .how-header {
+    margin-bottom: 4rem;
+  }
+
+  .how-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 3.8rem);
+    font-weight: 300;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+
+  @media (max-width: 700px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+
+  .step {
+    padding: 2.8rem 2.5rem;
+    background: var(--white);
+    position: relative;
+  }
+
+  .step-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: rgba(184,150,90,0.2);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .step h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.8rem;
+  }
+
+  .step p {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: #6b6560;
+    line-height: 1.7;
+  }
+
+  /* ── DESTINATIONS STRIP ── */
+  .destinations {
+    background: var(--ink);
+    padding: 5rem 0;
+    overflow: hidden;
+  }
+
+  .destinations-label {
+    text-align: center;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3rem;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(245,240,232,0.3);
+    flex-shrink: 0;
+  }
+
+  .marquee-item span {
+    color: var(--gold);
+    margin-right: 3rem;
+    font-style: normal;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  /* ── FOOTER CTA ── */
+  .footer-cta {
+    background: var(--gold);
+    padding: 6rem 2rem;
+    text-align: center;
+  }
+
+  .footer-cta h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  .footer-cta .btn-dark {
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.3s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .footer-cta .btn-dark:hover { opacity: 0.75; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 2.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 0.1em;
+  }
+
+  footer p {
+    font-size: 0.72rem;
+    color: rgba(245,240,232,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50%       { opacity: 1;   transform: scaleY(1.2); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(14,12,10,0.6);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184,150,90,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 0.12em;
+    text-decoration: none;
+  }
+
+  .nav-logo em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  @media (max-width: 600px) { .nav-links { display: none; } }
+
+  .nav-links a {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    font-size: 0.7rem !important;
+    font-weight: 500 !important;
+    color: var(--gold) !important;
+    border: 1px solid rgba(184,150,90,0.45);
+    padding: 0.5rem 1.2rem;
+    transition: all 0.25s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    color: var(--ink) !important;
+    border-color: var(--gold) !important;
+  }
+
+  /* ── COMPARISON NOTE ── */
+  .note {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border-top: 1px solid rgba(14,12,10,0.1);
+  }
+
+  .note-icon { font-size: 1.5rem; opacity: 0.4; }
+
+  .note p {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: #7a7068;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Voyage <em>Club</em></a>
+  <ul class="nav-links">
+    <li><a href="#plans">Memberships</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#plans" class="nav-cta">Join Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Exclusive Travel Membership</p>
+    <h1>Travel<br><em>Differently</em></h1>
+    <p class="hero-sub">A curated membership that opens doors to the world's finest hotels<br>and destinations — for a fraction of what you'd expect to pay.</p>
+    <div class="hero-cta">
+      <a href="#plans" class="btn-primary">View Memberships</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans-section" id="plans">
+  <div class="plans-inner">
+    <div class="plans-header">
+      <p class="section-label">Choose Your Plan</p>
+      <h2>Two ways to <em>explore</em></h2>
+      <p>Cancel anytime. No hidden fees. Just extraordinary travel at a price that makes sense.</p>
+    </div>
+
+    <div class="plans-grid">
+
+      <!-- ESSENTIALS -->
+      <div class="plan-card">
+        <span class="plan-badge">Essentials</span>
+        <h3 class="plan-name">Hotel Pass</h3>
+        <p class="plan-tagline">Perfect for weekend escapes & city breaks</p>
+        <div class="plan-price">
+          <span class="price-currency">£</span>
+          <span class="price-amount">50</span>
+          <span class="price-period">/ month</span>
+        </div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>
+            <svg class="feature-icon" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8.5" stroke="#b8965a" stroke-width="1"/>
+              <path d="M5 9.5l3 3 5-6" stroke="#b8965a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span><strong>1 free hotel stay</strong> every calendar month — your choice of destination</span>
+          </li>
+          <li>
+            <svg class="feature-icon" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8.5" stroke="#b8965a" stroke-width="1"/>
+              <path d="M5 9.5l3 3 5-6" stroke="#b8965a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Hand-curated selection of <strong>300+ partner hotels</strong> worldwide</span>
+          </li>
+          <li>
+            <svg class="feature-icon" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8.5" stroke="#b8965a" stroke-width="1"/>
+              <path d="M5 9.5l3 3 5-6" stroke="#b8965a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Priority member booking window — access <strong>21 days before</strong> general public</span>
+          </li>
+          <li>
+            <svg class="feature-icon" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8.5" stroke="#b8965a" stroke-width="1"/>
+              <path d="M5 9.5l3 3 5-6" stroke="#b8965a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Dedicated member concierge via chat & email</span>
+          </li>
+          <li>
+            <svg class="feature-icon" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8.5" stroke="#b8965a" stroke-width="1"/>
+              <path d="M5 9.5l3 3 5-6" stroke="#b8965a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Roll over unused stays — <strong>up to 3 months</strong></span>
+          </li>
+        </ul>
+        <a href="#" class="plan-cta">Get Started</a>
+      </div>
+
+      <!-- EXPLORER -->
+      <div class="plan-card featured">
+        <span class="plan-badge">Most Popular</span>
+        <h3 class="plan-name">Explorer</h3>
+        <p class="plan-tagline">Hotel & return flights across Europe, every month</p>
+        <div class="plan-price">
+          <span class="price-currency">£</span>
+          <span class="price-amount">250</span>
+          <span class="price-period">/ month</span>
+        </div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>
+            <svg class="feature-icon" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8.5" stroke="#b8965a" stroke-width="1"/>
+              <path d="M5 9.5l3 3 5-6" stroke="#b8965a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span><strong>1 hotel stay + return flights</strong> every month — EU destinations included</span>
+          </li>
+          <li>
+            <svg class="feature-icon" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8.5" stroke="#b8965a" stroke-width="1"/>
+              <path d="M5 9.5l3 3 5-6" stroke="#b8965a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Access to <strong>40+ European destinations</strong> including city breaks & coastal retreats</span>
+          </li>
+          <li>
+            <svg class="feature-icon" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8.5" stroke="#b8965a" stroke-width="1"/>
+              <path d="M5 9.5l3 3 5-6" stroke="#b8965a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Flexible flight selection — <strong>choose your preferred dates & airline</strong></span>
+          </li>
+          <li>
+            <svg class="feature-icon" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8.5" stroke="#b8965a" stroke-width="1"/>
+              <path d="M5 9.5l3 3 5-6" stroke="#b8965a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Everything in Hotel Pass, plus <strong>priority phone concierge</strong></span>
+          </li>
+          <li>
+            <svg class="feature-icon" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8.5" stroke="#b8965a" stroke-width="1"/>
+              <path d="M5 9.5l3 3 5-6" stroke="#b8965a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Complimentary <strong>travel insurance</strong> included on every trip</span>
+          </li>
+          <li>
+            <svg class="feature-icon" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8.5" stroke="#b8965a" stroke-width="1"/>
+              <path d="M5 9.5l3 3 5-6" stroke="#b8965a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Early access to seasonal curated itineraries & exclusive experiences</span>
+          </li>
+        </ul>
+        <a href="#" class="plan-cta">Join Explorer</a>
+      </div>
+
+    </div><!-- plans-grid -->
+
+    <div class="note">
+      <span class="note-icon">✦</span>
+      <p>All memberships are billed monthly and can be paused or cancelled with 30 days' notice. Hotel stays are subject to availability. Flights on the Explorer plan depart from major UK airports. Terms & conditions apply.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="how-inner">
+    <div class="how-header">
+      <p class="section-label">The Process</p>
+      <h2>How it <em>works</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Choose Your Plan</h3>
+        <p>Select the membership that fits your travel appetite. Cancel or upgrade at any time — no long-term commitment required.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>Pick Your Stay</h3>
+        <p>Each month, browse your curated hotel selection and choose your destination. Explorer members also select their return flights.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Pack & Go</h3>
+        <p>Your booking is confirmed instantly. All you need to do is show up and enjoy. We handle the rest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS MARQUEE -->
+<section class="destinations" id="destinations">
+  <p class="destinations-label">Explorer Destinations</p>
+  <div style="overflow:hidden">
+    <div class="marquee-track">
+      <span class="marquee-item">Paris<span>✦</span></span>
+      <span class="marquee-item">Barcelona<span>✦</span></span>
+      <span class="marquee-item">Lisbon<span>✦</span></span>
+      <span class="marquee-item">Rome<span>✦</span></span>
+      <span class="marquee-item">Amsterdam<span>✦</span></span>
+      <span class="marquee-item">Copenhagen<span>✦</span></span>
+      <span class="marquee-item">Santorini<span>✦</span></span>
+      <span class="marquee-item">Prague<span>✦</span></span>
+      <span class="marquee-item">Vienna<span>✦</span></span>
+      <span class="marquee-item">Dubrovnik<span>✦</span></span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item">Paris<span>✦</span></span>
+      <span class="marquee-item">Barcelona<span>✦</span></span>
+      <span class="marquee-item">Lisbon<span>✦</span></span>
+      <span class="marquee-item">Rome<span>✦</span></span>
+      <span class="marquee-item">Amsterdam<span>✦</span></span>
+      <span class="marquee-item">Copenhagen<span>✦</span></span>
+      <span class="marquee-item">Santorini<span>✦</span></span>
+      <span class="marquee-item">Prague<span>✦</span></span>
+      <span class="marquee-item">Vienna<span>✦</span></span>
+      <span class="marquee-item">Dubrovnik<span>✦</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <h2>Your next trip starts today</h2>
+  <a href="#plans" class="btn-dark">Choose a Membership</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Voyage Club</span>
+  <p>© 2026 Voyage Club. All rights reserved.</p>
+  <p>Terms · Privacy · Contact</p>
+</footer>
+
+</body>
+</html>
